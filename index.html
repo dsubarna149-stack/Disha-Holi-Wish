@@ -9,16 +9,11 @@
         :root {
             --primary-color: #ff007f;
             --secondary-color: #ffaa00;
-            --bg-dark: #0f0c29;
             --glass-bg: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.15);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -42,7 +37,6 @@
             color: rgba(255, 255, 255, 0.85);
             letter-spacing: 1px;
             z-index: 100;
-            font-family: 'Poppins', sans-serif;
             text-align: center;
             width: 100%;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
@@ -58,11 +52,7 @@
 
         #abir-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
+            top: 0; left: 0; width: 100%; height: 100%; z-index: 0;
         }
 
         .container {
@@ -83,11 +73,7 @@
         }
 
         @media (min-width: 768px) {
-            .container {
-                max-width: 550px;
-                padding: 40px;
-                border-radius: 30px;
-            }
+            .container { max-width: 550px; padding: 40px; border-radius: 30px; }
             .top-credit { top: 20px; font-size: 0.9rem; }
             .top-credit span { font-size: 1.5rem; }
         }
@@ -97,10 +83,7 @@
             100% { transform: scale(1); opacity: 1; }
         }
 
-        h1, h2 {
-            font-family: 'Dancing Script', cursive;
-            letter-spacing: 1px;
-        }
+        h1, h2 { font-family: 'Dancing Script', cursive; letter-spacing: 1px; }
 
         #intro-screen h2 {
             font-size: 2.5rem;
@@ -111,181 +94,91 @@
         }
 
         input[type="text"] {
-            width: 100%;
-            padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50px;
-            color: #fff;
-            font-size: 1.1rem;
-            font-family: 'Poppins', sans-serif;
-            outline: none;
-            margin-bottom: 20px;
-            text-align: center;
+            width: 100%; padding: 15px 20px; background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 50px;
+            color: #fff; font-size: 1.1rem; font-family: 'Poppins', sans-serif;
+            outline: none; margin-bottom: 20px; text-align: center;
             transition: border-color 0.3s, background 0.3s, transform 0.3s;
         }
 
-        input[type="text"]:focus {
-            border-color: var(--secondary-color);
-            background: rgba(255, 255, 255, 0.15);
-            transform: scale(1.02);
-        }
+        input[type="text"]:focus { border-color: var(--secondary-color); background: rgba(255, 255, 255, 0.15); transform: scale(1.02); }
 
         .btn-magic {
-            padding: 14px 30px;
-            background: linear-gradient(45deg, #ff007f, #ffaa00);
-            border: none;
-            border-radius: 50px;
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 600;
-            font-family: 'Poppins', sans-serif;
-            cursor: pointer;
-            box-shadow: 0 8px 15px rgba(255, 0, 127, 0.3);
-            transition: transform 0.3s, box-shadow 0.3s;
-            width: 100%; 
-            margin-bottom: 12px;
+            padding: 14px 30px; background: linear-gradient(45deg, #ff007f, #ffaa00);
+            border: none; border-radius: 50px; color: white; font-size: 1.1rem;
+            font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 0, 127, 0.3); transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%; margin-bottom: 12px;
         }
 
-        .btn-magic:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 12px 20px rgba(255, 170, 0, 0.4);
-        }
-
-        .btn-share {
-            background: linear-gradient(45deg, #25D366, #128C7E);
-            box-shadow: 0 8px 15px rgba(37, 211, 102, 0.3);
-        }
+        .btn-magic:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 20px rgba(255, 170, 0, 0.4); }
+        .btn-share { background: linear-gradient(45deg, #25D366, #128C7E); box-shadow: 0 8px 15px rgba(37, 211, 102, 0.3); }
 
         #main-screen {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            height: auto;
-            max-height: 85vh;
-            overflow-y: auto;
+            display: none; flex-direction: column; align-items: center;
+            height: auto; max-height: 85vh; overflow-y: auto;
             animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            margin-top: 25px;
-            padding-bottom: 30px; 
+            margin-top: 25px; padding-bottom: 30px; 
         }
 
         #main-screen::-webkit-scrollbar { width: 4px; }
         #main-screen::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 10px; }
 
+        /* Admin Trigger Button */
+        .admin-trigger {
+            position: absolute; top: 15px; right: 15px; font-size: 1.2rem;
+            cursor: pointer; opacity: 0.3; transition: opacity 0.3s; z-index: 101;
+        }
+        .admin-trigger:hover { opacity: 1; text-shadow: 0 0 10px #0f0; }
+
         .wish-title {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
+            font-size: 2.8rem; margin-bottom: 10px;
             background: linear-gradient(to right, #ff007f, #00f2fe, #4facfe, #ffaa00);
-            -webkit-background-clip: text;
-            color: transparent;
-            animation: colorFlow 5s infinite linear;
-            line-height: 1.3;
+            -webkit-background-clip: text; color: transparent;
+            animation: colorFlow 5s infinite linear; line-height: 1.3;
         }
 
         .sender-box {
             background: linear-gradient(135deg, rgba(255, 0, 127, 0.15), rgba(255, 170, 0, 0.15));
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 15px 20px;
-            margin: 15px 0;
-            width: 100%;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-            animation: fadeUp 1s ease forwards;
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px;
+            padding: 15px 20px; margin: 15px 0; width: 100%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3); animation: fadeUp 1s ease forwards;
         }
 
-        .sender-box p {
-            font-size: 0.9rem;
-            color: #e0e0e0;
-            margin-bottom: 5px;
-            font-weight: 300;
-        }
-
-        .sender-box span {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2.2rem;
-            color: #ffde00;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            display: inline-block;
-        }
+        .sender-box p { font-size: 0.9rem; color: #e0e0e0; margin-bottom: 5px; font-weight: 300; }
+        .sender-box span { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #ffde00; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); display: inline-block; }
 
         .bengali-poem {
-            font-family: 'Galada', cursive;
-            font-size: 1.3rem; 
-            line-height: 1.9; 
-            color: #f1f1f1;
-            margin: 15px 0;
-            padding: 15px 10px;
+            font-family: 'Galada', cursive; font-size: 1.3rem; line-height: 1.9; color: #f1f1f1;
+            margin: 15px 0; padding: 15px 10px;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-            border-radius: 15px;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
-            width: 100%;
+            border-radius: 15px; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); width: 100%;
         }
 
-        .bengali-name {
-            color: #ffaa00;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            font-size: 1.2rem;
-            display: inline-block; 
-        }
+        .bengali-name { color: #ffaa00; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.2rem; display: inline-block; }
 
         .stylish-english {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.7rem;
-            color: #00f2fe;
-            margin: 10px 0 20px 0;
-            line-height: 1.8; 
-            padding: 0 5px;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
-            width: 100%;
+            font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: #00f2fe;
+            margin: 10px 0 20px 0; line-height: 1.8; padding: 0 5px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6); width: 100%;
         }
 
-        .stylish-english span {
-            opacity: 0;
-            display: inline-block;
-            margin-bottom: 5px; 
-            transform: translateY(10px);
-            animation: fadeUp 0.5s ease forwards;
-        }
+        .stylish-english span { opacity: 0; display: inline-block; margin-bottom: 5px; transform: translateY(10px); animation: fadeUp 0.5s ease forwards; }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Chobir jonno notun CSS */
         #holi-image {
-            width: 90%;
-            max-width: 250px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            margin-top: 20px; 
-            margin-bottom: 30px; 
-            border: 2px solid rgba(255,255,255,0.2);
-            display: none; /* prothome lukano thakbe */
-            opacity: 0;
-            transform: scale(0.8);
+            width: 90%; max-width: 250px; border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5); margin-top: 20px; margin-bottom: 30px; 
+            border: 2px solid rgba(255,255,255,0.2); display: none; opacity: 0; transform: scale(0.8);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        #holi-image.show {
-            display: block;
-            opacity: 1;
-            transform: scale(1);
-        }
+        #holi-image.show { display: block; opacity: 1; transform: scale(1); }
 
-        .button-group {
-            display: flex;
-            flex-direction: column; 
-            gap: 5px;
-            width: 100%;
-            margin-bottom: 10px;
-        }
+        .button-group { display: flex; flex-direction: column; gap: 5px; width: 100%; margin-bottom: 10px; }
 
-        @keyframes colorFlow {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(360deg); }
-        }
+        @keyframes colorFlow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
 
         @media (max-width: 360px) {
             .wish-title { font-size: 2.3rem; }
@@ -295,6 +188,48 @@
             .container { padding: 25px 15px; }
             #main-screen { max-height: 80vh; }
         }
+
+        /* =========================================
+           HACKER ADMIN PANEL CSS (SCOPED)
+           ========================================= */
+        #admin-terminal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #050505; color: #0f0; font-family: 'Courier New', Courier, monospace;
+            z-index: 9999; padding: 20px; overflow-y: auto; text-align: left;
+        }
+        #admin-terminal h1 { color: #0ff; text-align: center; text-shadow: 0 0 8px rgba(0, 255, 255, 0.5); font-size: 1.8rem; font-family: 'Courier New', monospace; letter-spacing: 0;}
+        #admin-terminal h2.section-title { color: #0f0; border-bottom: 1px solid #0f0; padding-bottom: 5px; margin-top: 30px; font-size: 1.2rem; font-family: 'Courier New', monospace; letter-spacing: 0;}
+        
+        #admin-terminal .login-box { text-align: center; margin-top: 15vh; }
+        #admin-terminal input[type="password"] { background: #000; color: #0f0; border: 1px solid #0f0; padding: 12px; font-family: inherit; font-size: 1rem; outline: none; text-align: center; border-radius: 0; width: 80%; max-width: 300px; margin-bottom: 10px;}
+        #admin-terminal input[type="password"]:focus { box-shadow: 0 0 10px #0f0; transform: none; }
+        #admin-terminal button.term-btn { background: #000; color: #0f0; border: 1px solid #0f0; padding: 12px 20px; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: bold; transition: 0.3s; border-radius: 0; width: auto; margin:0;}
+        #admin-terminal button.term-btn:hover { background: #0f0; color: #000; box-shadow: 0 0 15px #0f0; transform: none;}
+        
+        #admin-terminal .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;}
+        #admin-terminal .btn-refresh { background: transparent; color: #0ff; text-decoration: none; padding: 8px 15px; border: 1px solid #0ff; font-weight: bold; transition: 0.3s; cursor: pointer; border-radius:0; width:auto; font-size: 0.9rem;}
+        #admin-terminal .btn-refresh:hover { background: #0ff; color: #000; box-shadow: 0 0 10px #0ff; transform: none;}
+        #admin-terminal .logout { color: #f00; background: transparent; text-decoration: none; border: 1px solid #f00; padding: 8px 15px; transition: 0.3s; cursor: pointer; border-radius:0; width:auto; font-size: 0.9rem;}
+        #admin-terminal .logout:hover { background: #f00; color: #000; box-shadow: 0 0 10px #f00; transform: none;}
+        
+        #admin-terminal .table-container { overflow-x: auto; border: 1px solid #0f0; box-shadow: 0 0 15px rgba(0, 255, 0, 0.2); margin-bottom: 20px;}
+        #admin-terminal table { width: 100%; border-collapse: collapse; }
+        #admin-terminal th, #admin-terminal td { border: 1px solid #0f0; padding: 12px; text-align: left; color: #0f0; font-family: 'Courier New', monospace; font-size: 1rem;}
+        #admin-terminal th { color: #0ff; background: rgba(0, 255, 255, 0.1); font-size: 1.1rem;}
+        #admin-terminal tr:hover { background: rgba(0, 255, 0, 0.1); }
+        
+        #admin-terminal .terminal-box { background: rgba(0, 255, 0, 0.05); border: 1px solid #0f0; padding: 15px; min-height: 100px; max-height: 250px; overflow-y: auto; margin-bottom: 10px; line-height: 1.6; }
+        #admin-terminal .terminal-box::-webkit-scrollbar { width: 6px; }
+        #admin-terminal .terminal-box::-webkit-scrollbar-thumb { background: #0f0; border-radius: 0;}
+        
+        #admin-terminal .btn-delete { color: #f00; background: transparent; text-decoration: none; padding: 5px 10px; border: 1px solid #f00; display: inline-block; transition: 0.2s; font-size: 0.9rem; cursor: pointer; border-radius: 0; width:auto;}
+        #admin-terminal .btn-delete:hover { background: #f00; color: #000; font-weight: bold; transform:none;}
+        #admin-terminal .error-msg { color: red; font-weight: bold; margin-bottom: 15px; display: none; }
+        
+        #admin-terminal .close-admin { position: absolute; top: 15px; right: 15px; color: #f00; background: transparent; border: 1px solid #f00; padding: 5px 10px; cursor: pointer; font-weight: bold; }
+        #admin-terminal .close-admin:hover { background: #f00; color: #000; box-shadow: 0 0 10px #f00; }
+        
+        #admin-terminal .hidden-pane { display: none !important; }
     </style>
 </head>
 <body>
@@ -306,6 +241,8 @@
     <canvas id="abir-canvas"></canvas>
 
     <div class="container" id="intro-screen">
+        <div class="admin-trigger" onclick="openAdminTerminal()" title="System Terminal">⚙️</div>
+
         <h2>Enter Your Name</h2>
         <p style="margin-bottom: 20px; color: #ccc; font-weight: 300; font-size: 0.9rem;">Let the colors welcome you...</p>
         <input type="text" id="userName" placeholder="Please write your name here..." autocomplete="off">
@@ -321,7 +258,6 @@
         </div>
 
         <div class="bengali-poem" id="poem-container"></div>
-
         <div class="stylish-english" id="english-wish-container"></div>
 
         <img src="https://img.sanishtech.com/u/0069faa89d34eb784870b4c6c140f13a.jpg" id="holi-image" alt="Holi Special">
@@ -332,27 +268,59 @@
         </div>
     </div>
 
+    <div id="admin-terminal">
+        <button class="close-admin" onclick="closeAdminTerminal()">[X] CLOSE</button>
+        
+        <div id="login-section" class="login-box">
+            <h2>> SYSTEM_ACCESS_REQUIRED_</h2>
+            <p id="error-msg" class="error-msg">[!] ACCESS_DENIED: WRONG_PASSWORD</p>
+            <form id="login-form">
+                <input type="password" id="password-input" placeholder="ENTER_ROOT_KEY" required>
+                <br><br>
+                <button type="submit" class="term-btn">>_LOGIN</button>
+            </form>
+        </div>
+
+        <div id="admin-section" class="hidden-pane">
+            <h1>> ROOT_ACCESS_GRANTED</h1>
+            
+            <div class="header-actions">
+                <button onclick="renderData()" class="btn-refresh">>_REFRESH_DATA</button>
+                <button onclick="logoutTerminal()" class="logout">[ EXIT_SYSTEM ]</button>
+            </div>
+
+            <h2 class="section-title">> SYSTEM_LOGS :: ENTERED_NAMES</h2>
+            <div id="names-box" class="terminal-box"></div>
+            <button onclick="clearNames()" class="btn-delete">[x] PURGE_ALL_NAMES</button>
+
+            <h2 class="section-title">> NETWORK_LOGS :: VISITOR_IPS</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>IP_ADDRESS</th>
+                            <th>TIMESTAMP</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ip-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // --- HOLI PROJECT JS ---
         const poemsArray = [
             "ফাগুনের ছোঁয়ায় প্রকৃতি আজ সেজেছে নতুন সাজে,<br> <span class='bengali-name'>{name}</span>-তোমার মনের আনাচে কানাচে যেন হোলির রঙ বাজে।",
             "পলাশ আর শিমুলের ডালে রঙের যে উৎসব,<br> <span class='bengali-name'>{name}</span>-তোমার জীবন ভরিয়ে দিক খুশির কলরব।",
-            "নীল আকাশে আবির উড়ে ছড়ায় রঙের খেলা,<br> <span class='bengali-name'>{name}</span>-বসন্তের এই হাওয়ায় কাটুক তোমার সারা বেলা।",
-            "প্রকৃতি আজ মেতেছে যে রঙের এক প্লাবনে,<br> <span class='bengali-name'>{name}</span>-তোমার মন রাঙুক আজ বসন্তেরই আগমনে।",
-            "গাছে গাছে কচি পাতা আর কোকিলের ওই গান,<br> <span class='bengali-name'>{name}</span>-হোলির রঙে রঙিন হোক তোমার পবিত্র প্রাণ।",
-            "রাঙা আবির মেখে আজ রাঙিয়ে দেবো ধরণী,<br> <span class='bengali-name'>{name}</span>-রঙের ভেলায় ভাসুক তোমার আগামী দিনের তরণী।",
-            "আকাশে ওড়ে সাতটি রঙ মাটির বুকে মেলা,<br> <span class='bengali-name'>{name}</span>-আনন্দে ভরে উঠুক তোমার হোলির এই খেলা।",
-            "ফাল্গুনের এই মাতাল হাওয়ায় দোল লেগেছে মনে,<br> <span class='bengali-name'>{name}</span>-শুভেচ্ছা জানাই তোমায় এই রঙিন ক্ষণে।"
+            "নীল আকাশে আবির উড়ে ছড়ায় রঙের খেলা,<br> <span class='bengali-name'>{name}</span>-বসন্তের এই হাওয়ায় কাটুক তোমার সারা বেলা।"
         ];
 
         const englishWishesArray = [
             "Wishing you and your family a joyous and prosperous Festival of Colors.",
             "May the vibrant hues of Holi bring abundant success, peace, and harmony to your life.",
-            "Sending you my warmest regards. Have a wonderful and safe Holi.",
-            "May the colors of Holi paint the canvas of your life with laughter, happiness, and prosperity.",
-            "Let the colors of Holi sprinkle joy and bring new colors to your world.",
-            "Wishing you a Holi filled with sweet moments and colorful memories to cherish forever.",
-            "May this festival of colors dissolve all barriers and bring you endless moments of happiness.",
-            "May your life be as bright and colorful as the beautiful festival of Holi."
+            "Sending you my warmest regards. Have a wonderful and safe Holi."
         ];
 
         function startMagic() {
@@ -362,15 +330,17 @@
                 return;
             }
 
+            // --- ADMIN LOGIC: Save Name Locally for Dashboard ---
+            let existingNames = localStorage.getItem('visitorNames') || "";
+            let timeStr = new Date().toLocaleString();
+            localStorage.setItem('visitorNames', existingNames + (existingNames ? "\n" : "") + "> " + name + " (" + timeStr + ")");
+            // ----------------------------------------------------
+
             let formData = new FormData();
             formData.append('name', name);
-            fetch('save_data.php', {
-                method: 'POST',
-                body: formData
-            }).catch(error => console.error('Error:', error));
+            fetch('save_data.php', { method: 'POST', body: formData }).catch(e => console.error(e));
 
             document.getElementById('display-name').innerText = name;
-            
             document.getElementById('intro-screen').style.display = 'none';
             document.getElementById('main-screen').style.display = 'flex';
 
@@ -379,224 +349,210 @@
 
             let randomPoem = poemsArray[Math.floor(Math.random() * poemsArray.length)].replace(/{name}/g, name);
             typeWriterHTML(document.getElementById('poem-container'), randomPoem, 40, function() {
-                
                 let randomEnglish = englishWishesArray[Math.floor(Math.random() * englishWishesArray.length)];
                 animateEnglishText('english-wish-container', randomEnglish, function() {
-                    
-                    // Chobi anar notun method, ekdom directly kaj korbe
                     let img = document.getElementById('holi-image');
                     img.style.display = 'block'; 
-                    setTimeout(() => {
-                        img.classList.add('show'); 
-                    }, 100); 
+                    setTimeout(() => { img.classList.add('show'); }, 100); 
                 });
             });
         }
 
         function typeWriterHTML(element, htmlString, speed, callback) {
-            element.innerHTML = "";
-            let i = 0;
-            let isTag = false;
-            let text = "";
+            element.innerHTML = ""; let i = 0, isTag = false, text = "";
             function type() {
                 if (i < htmlString.length) {
-                    let char = htmlString.charAt(i);
-                    text += char;
-                    element.innerHTML = text;
-                    if (char === '<') isTag = true;
-                    if (char === '>') isTag = false;
+                    let char = htmlString.charAt(i); text += char; element.innerHTML = text;
+                    if (char === '<') isTag = true; if (char === '>') isTag = false;
                     i++;
-                    if (isTag) {
-                        type(); 
-                    } else {
-                        setTimeout(type, speed);
-                    }
-                } else if (callback) {
-                    setTimeout(callback, 200); 
-                }
+                    if (isTag) { type(); } else { setTimeout(type, speed); }
+                } else if (callback) { setTimeout(callback, 200); }
             }
             type();
         }
 
         function animateEnglishText(elementId, text, callback) {
-            let container = document.getElementById(elementId);
-            container.innerHTML = "";
+            let container = document.getElementById(elementId); container.innerHTML = "";
             let words = text.split(" ");
             words.forEach((word, index) => {
                 let span = document.createElement("span");
-                span.innerHTML = word + "&nbsp;";
-                span.style.animationDelay = `${index * 0.15}s`; 
+                span.innerHTML = word + "&nbsp;"; span.style.animationDelay = `${index * 0.15}s`; 
                 container.appendChild(span);
             });
-
-            if(callback) {
-                let totalTime = (words.length * 0.15 + 0.3) * 1000;
-                setTimeout(callback, totalTime);
-            }
+            if(callback) setTimeout(callback, (words.length * 0.15 + 0.3) * 1000);
         }
-
-        if (window.DeviceOrientationEvent) {
-            window.addEventListener("deviceorientation", function(event) {
-                let x = event.gamma; 
-                let y = event.beta;  
-
-                if (x === null || y === null) return; 
-
-                if (x > 20) x = 20; if (x < -20) x = -20;
-                if (y > 20) y = 20; if (y < -20) y = -20;
-
-                document.querySelectorAll('.container').forEach(card => {
-                    if(card.style.display !== 'none') {
-                        card.style.transform = `rotateY(${x / 2}deg) rotateX(${-y / 2}deg)`;
-                    }
-                });
-            });
-        }
-
-        document.addEventListener('mousemove', (e) => {
-            document.querySelectorAll('.container').forEach(card => {
-                if(card.style.display !== 'none') {
-                    let xAxis = (window.innerWidth / 2 - e.pageX) / 40;
-                    let yAxis = (window.innerHeight / 2 - e.pageY) / 40;
-                    card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-                }
-            });
-        });
 
         function shareWish() {
             let name = document.getElementById('userName').value;
             let currentUrl = window.location.href; 
             let text = `🎨 Happy Holi! 🎨\nDekho Disha er toiri kora ei page theke ${name} tomar jonno ki pathiyeche ekhane click kore:\n${currentUrl}`;
-            let whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-            window.open(whatsappUrl, '_blank');
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
         }
 
+        // --- Canvas Animation Code ---
         const canvas = document.getElementById('abir-canvas');
         const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
         const colors = ['#ff007f', '#ffaa00', '#00f2fe', '#4facfe', '#cc00ff', '#00ffcc', '#ff3333', '#33ff33'];
-        let particles = [];
-        let animationMode = 'floating';
+        let particles = []; let animationMode = 'floating';
 
         class Particle {
             constructor(x, y, mode) {
-                this.x = x;
-                this.y = y;
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-                this.size = Math.random() * 8 + 2;
-                this.mode = mode;
-
+                this.x = x; this.y = y; this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 8 + 2; this.mode = mode;
                 if (mode === 'floating') {
-                    this.speedX = (Math.random() - 0.5) * 2;
-                    this.speedY = (Math.random() - 0.5) * 2;
-                    this.life = 1;
-                    this.decay = 0; 
+                    this.speedX = (Math.random() - 0.5) * 2; this.speedY = (Math.random() - 0.5) * 2;
+                    this.life = 1; this.decay = 0; 
                 } else if (mode === 'burst' || mode === 'clickBurst') {
                     const angle = Math.random() * Math.PI * 2;
                     const velocity = Math.random() * (mode === 'clickBurst' ? 8 : 15) + 3;
-                    this.speedX = Math.cos(angle) * velocity;
-                    this.speedY = Math.sin(angle) * velocity;
-                    this.gravity = 0.15;
-                    this.life = 1;
-                    this.decay = Math.random() * 0.02 + 0.015;
+                    this.speedX = Math.cos(angle) * velocity; this.speedY = Math.sin(angle) * velocity;
+                    this.gravity = 0.15; this.life = 1; this.decay = Math.random() * 0.02 + 0.015;
                 } else if (mode === 'raining') {
-                    this.speedX = (Math.random() - 0.5) * 3;
-                    this.speedY = Math.random() * 5 + 2;
-                    this.life = 1;
-                    this.decay = 0;
+                    this.speedX = (Math.random() - 0.5) * 3; this.speedY = Math.random() * 5 + 2;
+                    this.life = 1; this.decay = 0;
                 }
             }
-
             update() {
-                if (this.mode === 'burst' || this.mode === 'clickBurst') {
-                    this.speedY += this.gravity;
-                    this.life -= this.decay;
-                }
-                
-                this.x += this.speedX;
-                this.y += this.speedY;
-
+                if (this.mode === 'burst' || this.mode === 'clickBurst') { this.speedY += this.gravity; this.life -= this.decay; }
+                this.x += this.speedX; this.y += this.speedY;
                 if (this.mode === 'floating' || this.mode === 'raining') {
-                    if (this.x < 0) this.x = canvas.width;
-                    if (this.x > canvas.width) this.x = 0;
-                    if (this.y < 0) this.y = canvas.height;
-                    if (this.y > canvas.height) this.y = 0;
+                    if (this.x < 0) this.x = canvas.width; if (this.x > canvas.width) this.x = 0;
+                    if (this.y < 0) this.y = canvas.height; if (this.y > canvas.height) this.y = 0;
                 }
             }
-
             draw() {
-                ctx.globalAlpha = Math.max(0, this.life);
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.globalAlpha = 1;
+                ctx.globalAlpha = Math.max(0, this.life); ctx.fillStyle = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
             }
         }
 
-        function initFloating() {
-            for (let i = 0; i < 150; i++) {
-                particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height, 'floating'));
-            }
-        }
-
+        function initFloating() { for (let i = 0; i < 150; i++) particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height, 'floating')); }
         function createExplosion() {
-            let centerX = canvas.width / 2;
-            let centerY = canvas.height / 2;
-            
-            for (let i = 0; i < 200; i++) {
-                particles.push(new Particle(centerX, centerY, 'burst'));
-            }
-
+            let cx = canvas.width / 2, cy = canvas.height / 2;
+            for (let i = 0; i < 200; i++) particles.push(new Particle(cx, cy, 'burst'));
             setTimeout(() => {
-                animationMode = 'raining';
-                particles = particles.filter(p => p.mode !== 'floating');
+                animationMode = 'raining'; particles = particles.filter(p => p.mode !== 'floating');
                 if(particles.filter(p => p.mode === 'raining').length < 100) {
-                    for (let i = 0; i < 100; i++) {
-                        particles.push(new Particle(Math.random() * canvas.width, -10, 'raining'));
-                    }
+                    for (let i = 0; i < 100; i++) particles.push(new Particle(Math.random() * canvas.width, -10, 'raining'));
                 }
             }, 1500);
         }
-
-        canvas.addEventListener('click', (e) => {
-            for (let i = 0; i < 30; i++) {
-                particles.push(new Particle(e.clientX, e.clientY, 'clickBurst'));
-            }
-        });
-
-        document.body.addEventListener('click', (e) => {
-            if(e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'IMG') {
-                for (let i = 0; i < 30; i++) {
-                    particles.push(new Particle(e.clientX, e.clientY, 'clickBurst'));
-                }
-            }
-        });
-
+        canvas.addEventListener('click', (e) => { for (let i = 0; i < 30; i++) particles.push(new Particle(e.clientX, e.clientY, 'clickBurst')); });
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
             for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-
-                if (particles[i].life <= 0) {
-                    particles.splice(i, 1);
-                    i--;
-                }
+                particles[i].update(); particles[i].draw();
+                if (particles[i].life <= 0) { particles.splice(i, 1); i--; }
             }
             requestAnimationFrame(animate);
         }
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        initFloating(); animate();
 
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+
+        // =========================================
+        // ADMIN TERMINAL LOGIC
+        // =========================================
+        const ROOT_PASSWORD = "DISH-27122026";
+        
+        // Demo IP Data
+        if (!localStorage.getItem('visitorIps')) {
+            const demoIps = [
+                { id: "1", ip: "192.168.1.15", time: new Date().toLocaleString() }
+            ];
+            localStorage.setItem('visitorIps', JSON.stringify(demoIps));
+        }
+
+        const terminalOverlay = document.getElementById('admin-terminal');
+        const loginSection = document.getElementById('login-section');
+        const adminSection = document.getElementById('admin-section');
+        const loginForm = document.getElementById('login-form');
+        const passwordInput = document.getElementById('password-input');
+        const errorMsg = document.getElementById('error-msg');
+        const namesBox = document.getElementById('names-box');
+        const ipTableBody = document.getElementById('ip-table-body');
+
+        function openAdminTerminal() {
+            terminalOverlay.style.display = 'block';
+            if (sessionStorage.getItem('hacker_logged_in') === 'true') {
+                showDashboard();
+            }
+        }
+
+        function closeAdminTerminal() {
+            terminalOverlay.style.display = 'none';
+        }
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (passwordInput.value === ROOT_PASSWORD) {
+                sessionStorage.setItem('hacker_logged_in', 'true');
+                showDashboard();
+            } else {
+                errorMsg.style.display = 'block';
+                passwordInput.value = '';
+            }
         });
 
-        initFloating();
-        animate();
+        function logoutTerminal() {
+            sessionStorage.removeItem('hacker_logged_in');
+            loginSection.classList.remove('hidden-pane');
+            adminSection.classList.add('hidden-pane');
+            passwordInput.value = '';
+            errorMsg.style.display = 'none';
+        }
+
+        function showDashboard() {
+            loginSection.classList.add('hidden-pane');
+            adminSection.classList.remove('hidden-pane');
+            renderData();
+        }
+
+        function renderData() {
+            const names = localStorage.getItem('visitorNames') || "";
+            if (names.trim() === "") {
+                namesBox.innerHTML = "NO_NAMES_FOUND...";
+            } else {
+                namesBox.innerHTML = names.replace(/\n/g, "<br>");
+            }
+
+            let ips = [];
+            try { ips = JSON.parse(localStorage.getItem('visitorIps')) || []; } catch (e) { ips = []; }
+            
+            ipTableBody.innerHTML = "";
+            if (ips.length === 0) {
+                ipTableBody.innerHTML = "<tr><td colspan='3' style='text-align:center;'>NO_IP_DATA_FOUND...</td></tr>";
+            } else {
+                ips.slice().reverse().forEach(entry => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHTML(entry.ip)}</td>
+                        <td>${escapeHTML(entry.time)}</td>
+                        <td><button onclick="deleteIp('${entry.id}')" class="btn-delete">[x] DELETE</button></td>
+                    `;
+                    ipTableBody.appendChild(tr);
+                });
+            }
+        }
+
+        function deleteIp(id) {
+            let ips = JSON.parse(localStorage.getItem('visitorIps')) || [];
+            ips = ips.filter(entry => entry.id !== id);
+            localStorage.setItem('visitorIps', JSON.stringify(ips));
+            renderData();
+        }
+
+        function clearNames() {
+            if (confirm('WARNING: Are you sure you want to PURGE all names?')) {
+                localStorage.setItem('visitorNames', '');
+                renderData();
+            }
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+        }
     </script>
 </body>
 </html>
